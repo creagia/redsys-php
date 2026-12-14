@@ -54,6 +54,10 @@ class RedsysResponse
             );
         }
 
+        if ($this->parameters->order === '') {
+            throw new InvalidRedsysResponseException('Redsys: invalid response. Missing order.');
+        }
+
         $expectedSignature = Signature::calculateSignature(
             encodedParameters: $this->originalEncodedMerchantParameters,
             order: $this->parameters->order,
