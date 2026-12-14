@@ -43,6 +43,10 @@ class RedsysNotification
 //            throw new ErrorRedsysResponseNotification('Redsys: received error code ' . $this->$this->merchantParametersArray['Ds_ErrorCode']);
 //        }
 
+        if ($this->parameters->order === '') {
+            throw new InvalidRedsysNotification('Redsys: invalid response. Missing order.');
+        }
+
         $expectedSignature = Signature::calculateSignature(
             encodedParameters: $this->originalEncodedMerchantParameters,
             order: $this->parameters->order,
