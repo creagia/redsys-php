@@ -2,6 +2,15 @@
 
 All notable changes to `redsys-php` will be documented in this file.
 
+## 3.0.4 - 2026-12-18
+
+### Security
+
+* Reject notifications with an empty `Ds_Order`, which could be signed without the merchant secret key. See [GHSA-qxm8-32g2-2gq6](https://github.com/creagia/redsys-php/security/advisories/GHSA-qxm8-32g2-2gq6). All users should upgrade.
+* `Signature::calculateSignature()` now throws when the order or the decoded secret key is empty, or when OpenSSL cannot derive the signing key, instead of signing with an empty key.
+
+**Full Changelog**: https://github.com/creagia/redsys-php/compare/3.0.3...3.0.4
+
 ## 2.0.2 - 2026-12-18
 
 ### Security
