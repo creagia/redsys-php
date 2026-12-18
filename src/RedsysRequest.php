@@ -55,14 +55,14 @@ class RedsysRequest
     }
 
     #[ArrayShape(['Ds_SignatureVersion' => "string", 'Ds_MerchantParameters' => "string", 'Ds_Signature' => "string"])]
-     public function getRequestFieldsArray(): array
-     {
-         return [
-             'Ds_SignatureVersion' => $this->redsysClient->signatureVersion,
-             'Ds_MerchantParameters' => $this->parameters->toEncodedString(),
-             'Ds_Signature' => $this->signature,
-         ];
-     }
+    public function getRequestFieldsArray(): array
+    {
+        return [
+            'Ds_SignatureVersion' => $this->redsysClient->signatureVersion,
+            'Ds_MerchantParameters' => $this->parameters->toEncodedString(),
+            'Ds_Signature' => $this->signature,
+        ];
+    }
 
     public function getFormHtml(): string
     {
